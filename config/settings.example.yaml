@@ -1,0 +1,19 @@
+earth_engine:
+  service_account: your-service-account@project.iam.gserviceaccount.com
+  private_key_path: secrets/gee-private-key.json
+
+map_services:
+  mapbox_token: sk.your_mapbox_token
+  leaflet_tile_url: https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png
+
+notifications:
+  smtp:
+    host: smtp.example.com
+    port: 587
+    username: your_username
+    password: your_password
+    sender_email: alerts@example.com
+  twilio:
+    account_sid: ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    auth_token: your_auth_token
+    from_number: +1234567890

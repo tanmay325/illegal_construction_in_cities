@@ -1,0 +1,74 @@
+project:
+  name: illegal-construction-detection
+  version: 0.1.0
+  description: >-
+    Baseline configuration for detecting unauthorized construction activity using Sentinel imagery
+    and cadastral overlays.
+
+paths:
+  raw_imagery: data/raw
+  interim_imagery: data/interim
+  processed_tiles: data/processed
+  cadastral_layers: data/cadastral
+  detections: data/detections
+  models: models
+  reports: reports
+
+logging:
+  level: INFO
+  directory: logs
+
+imagery:
+  provider: gee
+  collection: COPERNICUS/S2_SR
+  area_of_interest: config/study_area.geojson
+  start_date: 2024-01-01
+  end_date: 2024-01-31
+  max_cloud_cover: 15
+  export_scale: 10
+  export_crs: EPSG:4326
+
+preprocessing:
+  tile_size: 640
+  tile_overlap: 0.2
+  histogram_equalization: true
+  denoise_method: bilateral
+  denoise_params:
+    d: 9
+    sigmaColor: 75
+    sigmaSpace: 75
+
+training:
+  model_name: yolov8n
+  epochs: 100
+  batch: 16
+  img_size: 640
+  augment: true
+  patience: 20
+  val_split: 0.2
+  pretrained: true
+  data_yaml: config/yolo_dataset.yaml
+
+inference:
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  max_detections: 300
+  save_visualizations: true
+
+verification:
+  buffer_meters: 2.0
+  parcel_id_field: PARCEL_ID
+  accepted_classes:
+    - building
+    - structure
+
+alerts:
+  priority_threshold: 0.6
+  email_enabled: false
+  sms_enabled: false
+  recipients: []
+
+reporting:
+  include_confusion_matrix: true
+  include_precision_recall: true
+  include_case_studies: true
